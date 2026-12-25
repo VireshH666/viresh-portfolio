@@ -1,172 +1,239 @@
 import type { PortfolioData } from "@/types/portfolio.types";
 
-/**
- * Centralized portfolio data.
- * Contains only verified information strictly following the engineering design system.
- */
 export const portfolioConfig = {
   personalProfile: {
     name: "Viresh Hunasagi",
-    title: "Data Science Engineering Student",
-    tagline: "Building machine learning and AI-powered applications.",
+    title: "Data Science Engineering Student | AI & ML",
+    tagline:
+      "Building machine learning and deep learning applications for real-world problems.",
     shortBio:
-      "Data Science Engineering student with hands-on experience in developing machine learning models and AI-powered applications.",
+      "Computer Science and Engineering (Data Science) undergraduate graduating in 2027 with hands-on experience in machine learning, deep learning and application development.",
     aboutText:
-      "I'm a Data Science Engineering student interested in building practical solutions using data, machine learning and AI. I enjoy turning ideas into working applications and exploring how intelligent systems can solve real-world problems. My project experience spans crop nutrient deficiency detection, AI-assisted business contact discovery, and ongoing research in acoustic signal processing.",
+      "I am a Computer Science and Engineering (Data Science) undergraduate at BLDEA's V P Dr PG Halakatti College of Engineering and Technology, with a CGPA of 8.45/10. My interests include machine learning, deep learning, computer vision and acoustic signal processing. I focus on developing complete machine learning systems, from data preprocessing and model training to performance evaluation and interactive applications.",
     email: "vireshhunasagi134@gmail.com",
   },
+
   socialLinks: {
     github: "https://github.com/VireshH666",
-    linkedin: "https://www.linkedin.com/in/viresh-hunasagi-021998314",
+    linkedin:
+      "https://www.linkedin.com/in/viresh-hunasagi-021998314",
     email: "mailto:vireshhunasagi134@gmail.com",
   },
+
   projects: [
     {
-      id: "whatsapp-for-business",
+      id: "acoustic-signal-processing",
       projectNumber: "01",
-      title: "WhatsAppForBusiness – Business Intelligence & Contact Discovery",
+      title: "Sound Event Localization and Detection",
       status: "completed",
-      category: "Business Intelligence / Contact Discovery / AI",
+      category: "Deep Learning / Audio Signal Processing",
+
       shortDescription:
-        "Business contact discovery platform for finding publicly available person and business information through name, email, phone, and location-based searches.",
+        "Deep learning system for detecting 11 sound event classes and estimating their spatial direction from four-channel audio recordings.",
+
       description:
-        "Developed an automated business intelligence platform for finding publicly available person and business information across search engines using name, email, phone, and geolocation parameters.",
-      workflowSteps: ["SEARCH", "AI", "DATA", "CONTACT"],
+        "Co-developed a sound event localization and detection system using the TAU Spatial Sound Events 2019 dataset. The architecture integrates CNN, Bi-GRU and Multi-Head Self-Attention to improve sound event detection and direction-of-arrival estimation.",
+
+      workflowSteps: [
+        "AUDIO",
+        "STFT",
+        "CNN",
+        "Bi-GRU",
+        "ATTENTION",
+        "SELD",
+      ],
+
       technologies: [
-        "Next.js",
-        "React",
-        "TypeScript",
-        "Node.js",
-        "SerpAPI",
-        "LLM/AI",
-        "MongoDB",
-        "Geolocation",
-        "PhonePe API",
+        "Python",
+        "TensorFlow",
+        "Keras",
+        "Librosa",
+        "STFT",
+        "CNN",
+        "Bi-GRU",
+        "Multi-Head Self-Attention",
       ],
-      goal: "Provide an automated, AI-assisted pipeline to discover, extract, validate, and manage publicly available person and business contact information.",
+
+      goal:
+        "Detect sound events and estimate their spatial direction using multi-channel audio recordings.",
+
       solution:
-        "Connected SerpAPI search discovery with LLM structured parsing, automated deduplication, MongoDB persistence, and PhonePe API integration.",
-      architecture: "SEARCH → AI → DATA → CONTACT",
+        "Enhanced a CNN and Bi-GRU baseline architecture by integrating Multi-Head Self-Attention.",
+
+      architecture:
+        "AUDIO → STFT → CNN → Bi-GRU → ATTENTION → SELD",
+
       technicalDecisions: [
-        "Built responsive search interfaces with Next.js, React, and TypeScript.",
-        "Queried public search endpoints asynchronously using Node.js and SerpAPI.",
-        "Parsed unstructured web text into structured contact schemas using LLMs.",
-        "Persisted normalized contact records and geolocation data in MongoDB.",
+        "Used the TAU Spatial Sound Events 2019 dataset containing four-channel audio recordings.",
+        "Applied STFT for time-frequency feature extraction.",
+        "Used CNN layers for spatial and spectral feature extraction.",
+        "Integrated Bi-GRU for temporal sequence modelling.",
+        "Implemented Multi-Head Self-Attention to improve feature representation.",
+        "Evaluated model performance against the baseline on the fold-1 test set.",
       ],
-      privacyNote:
-        "Uses publicly available information discovered through public web/search sources.",
+
+      results: [
+        "Reduced SELD score by 32.3%, from 0.4209 to 0.2850.",
+        "Improved F-score from 0.63 to 0.78.",
+        "Reduced direction-of-arrival error from 78.6° to 58.3°.",
+      ],
     },
+
     {
       id: "crop-nutrient-deficiency-detection",
       projectNumber: "02",
-      title: "Detection of Nutrient Deficiency in Crop Leaves",
+      title: "Rice Crop Nutrient Deficiency Detection",
       status: "completed",
       category: "Computer Vision / Machine Learning",
+
       shortDescription:
-        "AI-based system for detecting Nitrogen, Phosphorus, and Potassium deficiencies from rice leaf images.",
+        "AI-based classification system for detecting Nitrogen, Phosphorus and Potassium deficiencies in rice leaves.",
+
       description:
-        "Developed an end-to-end computer vision and machine learning system to diagnose agricultural nutrient deficiencies (Nitrogen, Phosphorus, Potassium) from rice leaf photos.",
-      workflowSteps: ["LEAF", "IMAGE", "MODEL", "PREDICTION"],
+        "Developed an image classification system using 1,156 rice leaf images from Kaggle's Nutrient Deficiency Symptoms in Rice dataset. The system combines traditional machine learning and MobileNetV2 transfer learning for nutrient deficiency classification.",
+
+      workflowSteps: [
+        "LEAF",
+        "PREPROCESS",
+        "MODEL",
+        "PREDICTION",
+      ],
+
       technologies: [
         "Python",
-        "CNN",
-        "MobileNetV2",
-        "Random Forest",
         "OpenCV",
         "TensorFlow",
         "Keras",
         "Scikit-learn",
+        "MobileNetV2",
+        "Random Forest",
+        "HSV",
+        "GLCM",
+        "Tkinter",
       ],
-      goal: "Accurately identify and classify Nitrogen (N), Phosphorus (P), and Potassium (K) deficiencies from agricultural rice leaf imagery.",
+
+      goal:
+        "Identify Nitrogen, Phosphorus and Potassium deficiencies through rice leaf image analysis.",
+
       solution:
-        "Constructed an automated computer vision pipeline integrating OpenCV segmentation, color moment and GLCM texture extraction, with MobileNetV2 CNN and Random Forest classification.",
-      architecture: "LEAF → IMAGE → MODEL → PREDICTION",
+        "Implemented Random Forest classification using HSV colour and GLCM texture features, alongside MobileNetV2 CNN transfer learning.",
+
+      architecture:
+        "LEAF → PREPROCESSING → MODEL → NPK CLASSIFICATION",
+
       technicalDecisions: [
-        "Segmented leaf regions and suppressed background noise using OpenCV.",
-        "Extracted color statistics and GLCM texture descriptors for feature analysis.",
-        "Trained and evaluated MobileNetV2 CNN alongside Random Forest classifiers.",
+        "Used 1,156 rice leaf images from the Nutrient Deficiency Symptoms in Rice dataset on Kaggle.",
+        "Implemented image preprocessing and segmentation using OpenCV.",
+        "Extracted HSV colour features and GLCM texture features.",
+        "Trained Random Forest and MobileNetV2 classification models.",
+        "Developed a Tkinter desktop application for image-based prediction.",
       ],
+
       results: [
-        "Up to 93% accuracy in detecting Nitrogen, Phosphorus, and Potassium deficiencies.",
+        "Achieved up to 93% validation accuracy.",
+        "Developed a working desktop application with prediction confidence visualization.",
       ],
     },
+
     {
-      id: "acoustic-signal-processing",
+      id: "smart-personal-finance-assistant",
       projectNumber: "03",
-      title: "Acoustic Signal Processing for Sound Event Detection and 3D Localization",
-      status: "in-progress",
-      category: "Signal Processing / Machine Learning / Audio",
+      title: "Smart Personal Finance Assistant",
+      status: "completed",
+      category: "Machine Learning / Regression / Analytics",
+
       shortDescription:
-        "Exploring sound event detection and spatial audio techniques for 3D sound localization.",
+        "Machine learning-powered application for savings prediction, spending analysis and budgeting recommendations.",
+
       description:
-        "Ongoing exploratory research project investigating acoustic signal processing, MFCC extraction, and spatial audio representations for 3D sound event localization.",
-      workflowSteps: ["WAVEFORM", "MFCC", "SOUND", "3D"],
+        "Developed an XGBoost regression system using 20,000 financial records from Kaggle's Indian Personal Finance and Spending Habits dataset. The trained model is integrated into an interactive Streamlit application.",
+
+      workflowSteps: [
+        "INPUT",
+        "FEATURES",
+        "XGBOOST",
+        "DASHBOARD",
+      ],
+
       technologies: [
         "Python",
-        "Librosa",
-        "MFCC",
-        "Signal Processing",
-        "Machine Learning",
+        "XGBoost",
+        "Scikit-learn",
+        "Pandas",
+        "NumPy",
+        "Streamlit",
+        "Plotly",
       ],
-      goal: "Explore acoustic feature representations for multi-channel sound event detection and 3D spatial localization.",
+
+      goal:
+        "Estimate savings percentages and analyze financial spending patterns using machine learning.",
+
       solution:
-        "Developing a signal processing architecture leveraging Librosa for spectral and MFCC feature extraction alongside spatial audio modeling.",
-      architecture: "WAVEFORM → MFCC → SOUND → 3D",
+        "Integrated XGBoost regression with feature engineering, financial analytics and rule-based budgeting recommendations.",
+
+      architecture:
+        "INPUT → FEATURE ENGINEERING → XGBOOST → DASHBOARD",
+
       technicalDecisions: [
-        "Extracted Mel-Frequency Cepstral Coefficients (MFCC) and spectral features using Librosa.",
-        "Exploring spatial audio feature representations for 3D direction-of-arrival modeling.",
+        "Used 20,000 records from Kaggle's Indian Personal Finance and Spending Habits dataset.",
+        "Developed an XGBoost regression model with 1,200 decision trees.",
+        "Used 19 input features and 11 expense categories.",
+        "Applied categorical encoding and financial feature engineering.",
+        "Developed an interactive Streamlit dashboard using Plotly.",
+        "Implemented rule-based recommendations using the 50-30-20 budgeting framework.",
+      ],
+
+      results: [
+        "Integrated a trained regression model into a working Streamlit application.",
+        "Implemented real-time predictions and interactive financial analytics.",
       ],
     },
   ],
-  skills: [
-    // Machine Learning & Deep Learning
-    { name: "TensorFlow", category: "Machine Learning & Deep Learning" },
-    { name: "Keras", category: "Machine Learning & Deep Learning" },
-    { name: "CNN", category: "Machine Learning & Deep Learning" },
-    { name: "Random Forest", category: "Machine Learning & Deep Learning" },
-    { name: "SVM", category: "Machine Learning & Deep Learning" },
-    { name: "Scikit-learn", category: "Machine Learning & Deep Learning" },
-    { name: "LLM / AI", category: "Machine Learning & Deep Learning" },
 
-    // Programming
-    { name: "Python", category: "Programming" },
-    { name: "C", category: "Programming" },
-    { name: "TypeScript", category: "Programming" },
+skills: [
+  // Machine Learning & Deep Learning
+  { name: "TensorFlow / Keras", category: "Machine Learning & Deep Learning" },
+  { name: "Scikit-learn", category: "Machine Learning & Deep Learning" },
+  { name: "XGBoost", category: "Machine Learning & Deep Learning" },
+  { name: "Random Forest", category: "Machine Learning & Deep Learning" },
+  { name: "CNN & MobileNetV2", category: "Machine Learning & Deep Learning" },
+  { name: "Bi-GRU", category: "Machine Learning & Deep Learning" },
+  { name: "Multi-Head Self-Attention", category: "Machine Learning & Deep Learning" },
+  { name: "Transfer Learning", category: "Machine Learning & Deep Learning" },
 
-    // Data & Visualization
-    { name: "Pandas", category: "Data & Visualization" },
-    { name: "NumPy", category: "Data & Visualization" },
-    { name: "Matplotlib", category: "Data & Visualization" },
-    { name: "Tableau", category: "Data & Visualization" },
-    { name: "Power BI", category: "Data & Visualization" },
+  // Programming
+  { name: "Python", category: "Programming" },
+  { name: "SQL", category: "Programming" },
 
-    // Computer Vision & Audio
-    { name: "OpenCV", category: "Computer Vision & Audio" },
-    { name: "Librosa", category: "Computer Vision & Audio" },
-    { name: "Image Processing", category: "Computer Vision & Audio" },
-    { name: "Feature Engineering", category: "Computer Vision & Audio" },
-    { name: "MFCC", category: "Computer Vision & Audio" },
+  // Data & Visualization
+  { name: "Pandas", category: "Data & Visualization" },
+  { name: "NumPy", category: "Data & Visualization" },
+  { name: "Matplotlib", category: "Data & Visualization" },
+  { name: "Plotly", category: "Data & Visualization" },
+  { name: "Power BI", category: "Data & Visualization" },
+  { name: "Tableau", category: "Data & Visualization" },
 
-    // Web & Backend
-    { name: "Next.js", category: "Web & Backend" },
-    { name: "React", category: "Web & Backend" },
-    { name: "Node.js", category: "Web & Backend" },
+  // Computer Vision & Audio
+  { name: "OpenCV", category: "Computer Vision & Audio" },
+  { name: "HSV & GLCM", category: "Computer Vision & Audio" },
+  { name: "Librosa", category: "Computer Vision & Audio" },
+  { name: "STFT", category: "Computer Vision & Audio" },
 
-    // Tools & Databases
-    { name: "MongoDB", category: "Tools & Databases" },
-    { name: "Git", category: "Tools & Databases" },
-    { name: "GitHub", category: "Tools & Databases" },
-    { name: "SerpAPI", category: "Tools & Databases" },
-    { name: "Geolocation", category: "Tools & Databases" },
-    { name: "PhonePe API", category: "Tools & Databases" },
+  // Application Development
+  { name: "Streamlit", category: "Web & Backend" },
+  { name: "Tkinter", category: "Web & Backend" },
 
-    // Computer Science Fundamentals
-    { name: "Data Structures", category: "Computer Science Fundamentals" },
-    { name: "OOP", category: "Computer Science Fundamentals" },
-    { name: "DBMS", category: "Computer Science Fundamentals" },
-    { name: "Operating Systems", category: "Computer Science Fundamentals" },
-    { name: "Computer Networks", category: "Computer Science Fundamentals" },
-  ],
+  // Development Tools
+  { name: "Git & GitHub", category: "Tools & Databases" },
+  { name: "Google Colab", category: "Tools & Databases" },
+  { name: "VS Code", category: "Tools & Databases" },
+
+  // Computer Science Fundamentals
+  { name: "DSA", category: "Computer Science Fundamentals" },
+  { name: "OOP", category: "Computer Science Fundamentals" },
+  { name: "DBMS", category: "Computer Science Fundamentals" },
+  { name: "OS", category: "Computer Science Fundamentals" },
+],
 } satisfies PortfolioData;
 
 export const portfolio = portfolioConfig;

@@ -12,7 +12,7 @@ export function ContactSection() {
       <Container size="default">
         {/* Section Heading */}
         <SectionHeading
-          eyebrow="04 / CONTACT"
+          eyebrow="05 / CONTACT"
           title="Get In Touch"
           description="Have an idea, project, or opportunity? Let's connect and build something meaningful."
         />

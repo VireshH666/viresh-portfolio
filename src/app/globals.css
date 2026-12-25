@@ -333,3 +333,69 @@ body {
     scroll-behavior: auto !important;
   }
 }
+/* =========================================
+   PORTFOLIO TYPOGRAPHY IMPROVEMENTS
+   ========================================= */
+
+/* Small labels */
+:is(
+  #about,
+  #projects,
+  #skills,
+  #education,
+  #contact
+) [class~="text-[10px]"],
+:is(
+  #about,
+  #projects,
+  #skills,
+  #education,
+  #contact
+) [class~="text-[11px]"] {
+  font-size: 12px;
+}
+
+/* Technical skill tags and secondary text */
+:is(
+  #about,
+  #projects,
+  #skills,
+  #education,
+  #contact
+) .text-xs {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Project descriptions and body text */
+:is(
+  #projects,
+  #skills,
+  #education,
+  #contact
+) .text-sm {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Project details modal */
+[aria-labelledby="modal-project-title"] .text-xs {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+[aria-labelledby="modal-project-title"] .text-sm {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Desktop navigation links */
+nav[aria-label="Main Navigation"] ul a.text-xs {
+  font-size: 13px;
+}
+
+@media (min-width: 1280px) {
+  nav[aria-label="Main Navigation"] ul a.text-xs {
+    font-size: 14px;
+  }
+}
