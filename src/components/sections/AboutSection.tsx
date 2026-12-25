@@ -4,6 +4,68 @@ import React from "react";
 import { Container, Section, SectionHeading } from "@/components/ui";
 import { portfolioConfig } from "@/config";
 
+// Engineering principles
+const principles = [
+  {
+    title: "Problem Solving",
+    description:
+      "Breaking complex problems into manageable solutions.",
+    color: "text-emerald-600 dark:text-emerald-400",
+  },
+  {
+    title: "Reliability",
+    description:
+      "Developing maintainable and validated solutions.",
+    color: "text-cyan-600 dark:text-cyan-400",
+  },
+  {
+    title: "Continuous Learning",
+    description:
+      "Exploring technologies and expanding technical knowledge.",
+    color: "text-purple-600 dark:text-purple-400",
+  },
+];
+
+// Engineering workflow
+const workflowSteps = [
+  {
+    number: "01",
+    title: "UNDERSTAND",
+    description: "Problem Analysis & Requirements",
+    numberClass:
+      "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400",
+    cardClass:
+      "bg-[var(--surface-secondary)] border-[var(--border)] hover:border-emerald-400",
+  },
+  {
+    number: "02",
+    title: "DESIGN",
+    description: "Solution Planning & Architecture",
+    numberClass:
+      "bg-indigo-500 text-white shadow-sm",
+    cardClass:
+      "bg-indigo-500/10 border-indigo-500/30 hover:border-indigo-400",
+  },
+  {
+    number: "03",
+    title: "DEVELOP",
+    description: "Implementation & Model Development",
+    numberClass:
+      "bg-purple-500/20 text-purple-600 dark:text-purple-400",
+    cardClass:
+      "bg-[var(--surface-secondary)] border-[var(--border)] hover:border-purple-400",
+  },
+  {
+    number: "04",
+    title: "EVALUATE",
+    description: "Testing, Validation & Improvement",
+    numberClass:
+      "bg-cyan-500/20 text-cyan-600 dark:text-cyan-400",
+    cardClass:
+      "bg-[var(--surface-secondary)] border-[var(--border)] hover:border-cyan-400",
+  },
+];
+
 export function AboutSection() {
   const { personalProfile } = portfolioConfig;
 
@@ -19,193 +81,146 @@ export function AboutSection() {
         <SectionHeading
           eyebrow="01 / ABOUT"
           title="About Me"
-          description="My technical interests, engineering mindset and approach to practical problem-solving."
+          description=""
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        {/* Main Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
-          {/* Left Column: Personal Narrative */}
-          <div className="lg:col-span-7 space-y-6">
+          {/* ================= LEFT COLUMN ================= */}
 
-            <div className="p-8 sm:p-10 rounded-3xl bg-[var(--surface-primary)] border border-[var(--border)] card-engineering space-y-5 text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed font-medium">
+          <div className="lg:col-span-7">
 
-              <p className="text-[var(--text-primary)] font-semibold">
+            <div className="p-6 sm:p-8 lg:p-9 rounded-3xl bg-[var(--surface-primary)] border border-[var(--border)] card-engineering space-y-6">
+
+              {/* Personal Introduction */}
+              <p className="text-base sm:text-lg leading-relaxed text-[var(--text-primary)] font-medium">
                 {personalProfile.aboutText}
               </p>
 
-              <p className="text-sm sm:text-base text-[var(--text-muted)]">
-                I enjoy investigating how different algorithms and
-                architectures behave, exploring their limitations,
-                and identifying opportunities to improve their performance.
+              {/* Engineering Mindset */}
+              <p className="text-base leading-relaxed text-[var(--text-secondary)]">
+                I value continuous learning, experimentation and
+                understanding how systems work. I focus on developing
+                maintainable solutions while improving my technical
+                and problem-solving abilities.
               </p>
 
-              {/* Engineering Focus Cards */}
-              <div className="pt-4 border-t border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
+              {/* Engineering Principles */}
+              <div className="pt-5 border-t border-[var(--border-subtle)]">
 
-                <div className="p-3 rounded-2xl bg-[var(--surface-secondary)] border border-[var(--border)]">
-                  <span className="text-emerald-400 font-bold block mb-1">
-                    Curiosity
-                  </span>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
 
-                  <span className="text-[var(--text-muted)]">
-                    Understanding complex problems and model behaviour
-                  </span>
+                  {principles.map((principle) => (
+                    <div
+                      key={principle.title}
+                      className="p-4 rounded-2xl bg-[var(--surface-secondary)] border border-[var(--border)] transition-colors hover:border-[var(--primary-accent)]/50"
+                    >
+
+                      <h3
+                        className={`text-sm font-bold leading-snug mb-2 ${principle.color}`}
+                      >
+                        {principle.title}
+                      </h3>
+
+                      <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                        {principle.description}
+                      </p>
+
+                    </div>
+                  ))}
+
                 </div>
-
-                <div className="p-3 rounded-2xl bg-[var(--surface-secondary)] border border-[var(--border)]">
-                  <span className="text-cyan-400 font-bold block mb-1">
-                    Reliability
-                  </span>
-
-                  <span className="text-[var(--text-muted)]">
-                    Improving generalization and prediction quality
-                  </span>
-                </div>
-
-                <div className="p-3 rounded-2xl bg-[var(--surface-secondary)] border border-[var(--border)]">
-                  <span className="text-purple-400 font-bold block mb-1">
-                    Efficiency
-                  </span>
-
-                  <span className="text-[var(--text-muted)]">
-                    Exploring efficient and practical model architectures
-                  </span>
-                </div>
-
               </div>
+
             </div>
           </div>
 
-          {/* Right Column: Machine Learning Workflow */}
-          <div
-            className="lg:col-span-5 flex justify-center relative select-none"
-          >
+          {/* ================= RIGHT COLUMN ================= */}
 
-            <div className="w-full max-w-sm rounded-3xl bg-[var(--surface-primary)] border border-[var(--border)] p-7 card-engineering relative overflow-hidden">
+          <div className="lg:col-span-5 w-full">
+
+            <div className="w-full rounded-3xl bg-[var(--surface-primary)] border border-[var(--border)] p-6 sm:p-7 card-engineering relative overflow-hidden">
 
               {/* Corner Glow Accent */}
-              <div className="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-[var(--primary-accent)]/15 blur-2xl pointer-events-none" />
+              <div
+                className="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-[var(--primary-accent)]/15 blur-2xl pointer-events-none"
+                aria-hidden="true"
+              />
 
-              {/* Card Title */}
-              <div className="flex items-center justify-between pb-4 mb-6 border-b border-[var(--border-subtle)]">
+              {/* Workflow Heading */}
+              <div className="relative flex items-center gap-3 pb-4 mb-5 border-b border-[var(--border-subtle)]">
 
-                <div className="flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-indigo-400 animate-pulse" />
+                <span
+                  className="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse shrink-0"
+                  aria-hidden="true"
+                />
 
-                  <span className="text-xs font-mono font-extrabold text-[var(--text-primary)] uppercase tracking-wider">
-                    Machine Learning Workflow
-                  </span>
-                </div>
+                <h3 className="text-sm font-mono font-extrabold text-[var(--text-primary)] uppercase tracking-wider">
+                  Engineering Workflow
+                </h3>
 
               </div>
 
-              <div className="space-y-3 font-mono text-xs">
+              {/* Workflow Steps */}
+              <div className="relative space-y-3">
 
-                {/* Node 1: DATA */}
-                <div className="p-4 rounded-2xl bg-[var(--surface-secondary)] border border-[var(--border)] flex items-center justify-between hover:border-emerald-400 transition-colors">
+                {workflowSteps.map((step, index) => (
+                  <React.Fragment key={step.number}>
 
-                  <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-xs">
-                      01
-                    </span>
+                    {/* Workflow Node */}
+                    <div
+                      className={`p-4 rounded-2xl border flex items-center gap-3 transition-colors ${step.cardClass}`}
+                    >
 
-                    <div>
-                      <span className="font-black text-[var(--text-primary)] block text-sm">
-                        DATA
+                      {/* Step Number */}
+                      <span
+                        className={`w-9 h-9 rounded-xl font-mono font-bold flex items-center justify-center text-sm shrink-0 ${step.numberClass}`}
+                      >
+                        {step.number}
                       </span>
 
-                      <span className="text-[11px] text-[var(--text-muted)]">
-                        Preprocessing & Feature Engineering
-                      </span>
+                      {/* Step Description */}
+                      <div className="min-w-0">
+
+                        <span className="font-mono font-extrabold text-[var(--text-primary)] block text-sm">
+                          {step.title}
+                        </span>
+
+                        <span className="block mt-1 text-sm leading-snug text-[var(--text-secondary)]">
+                          {step.description}
+                        </span>
+
+                      </div>
+
                     </div>
-                  </div>
 
-                </div>
+                    {/* Connecting Arrow */}
+                    {index < workflowSteps.length - 1 && (
+                      <div
+                        className="text-center text-[var(--primary-accent)] font-bold text-base"
+                        aria-hidden="true"
+                      >
+                        ↓
+                      </div>
+                    )}
 
-                <div className="text-center text-[var(--primary-accent)] font-black text-sm">
-                  ↓
-                </div>
-
-                {/* Node 2: MODEL */}
-                <div className="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-between hover:border-indigo-400 transition-colors">
-
-                  <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-xl bg-indigo-500 text-white font-bold flex items-center justify-center text-xs shadow-sm">
-                      02
-                    </span>
-
-                    <div>
-                      <span className="font-black text-[var(--text-primary)] block text-sm">
-                        MODEL
-                      </span>
-
-                      <span className="text-[11px] text-indigo-300 font-medium">
-                        Training & Optimization
-                      </span>
-                    </div>
-                  </div>
-
-                </div>
-
-                <div className="text-center text-[var(--primary-accent)] font-black text-sm">
-                  ↓
-                </div>
-
-                {/* Node 3: EVALUATION */}
-                <div className="p-4 rounded-2xl bg-[var(--surface-secondary)] border border-[var(--border)] flex items-center justify-between hover:border-purple-400 transition-colors">
-
-                  <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-xl bg-purple-500/20 text-purple-400 font-bold flex items-center justify-center text-xs">
-                      03
-                    </span>
-
-                    <div>
-                      <span className="font-black text-[var(--text-primary)] block text-sm">
-                        EVALUATION
-                      </span>
-
-                      <span className="text-[11px] text-[var(--text-muted)]">
-                        Performance Metrics & Validation
-                      </span>
-                    </div>
-                  </div>
-
-                </div>
-
-                <div className="text-center text-[var(--secondary-accent)] font-black text-sm">
-                  ↓
-                </div>
-
-                {/* Node 4: APPLICATION */}
-                <div className="p-4 rounded-2xl bg-[var(--surface-secondary)] border border-[var(--border)] flex items-center justify-between hover:border-cyan-400 transition-colors">
-
-                  <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-400 font-bold flex items-center justify-center text-xs">
-                      04
-                    </span>
-
-                    <div>
-                      <span className="font-black text-[var(--text-primary)] block text-sm">
-                        APPLICATION
-                      </span>
-
-                      <span className="text-[11px] text-[var(--text-muted)]">
-                        Interactive ML Applications
-                      </span>
-                    </div>
-                  </div>
-
-                </div>
+                  </React.Fragment>
+                ))}
 
               </div>
 
               {/* Workflow Footer */}
-              <div className="mt-6 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
-                <span>Core Philosophy</span>
+              <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2">
 
-                <span className="text-[var(--text-primary)] font-bold">
-                  Applied Machine Learning
+                <span className="text-sm text-[var(--text-muted)]">
+                  Core Philosophy
                 </span>
+
+                <span className="text-sm font-bold text-[var(--text-primary)]">
+                  Practical Engineering
+                </span>
+
               </div>
 
             </div>

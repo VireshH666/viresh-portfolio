@@ -399,3 +399,12 @@ nav[aria-label="Main Navigation"] ul a.text-xs {
     font-size: 14px;
   }
 }
+html {
+  font-size: 17px;
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 16px;
+  }
+}

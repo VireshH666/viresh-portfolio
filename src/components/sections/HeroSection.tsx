@@ -37,7 +37,7 @@ export function HeroSection() {
             <div className="mb-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span className="text-xs font-semibold text-emerald-400">
-                Open to AI/ML Internships
+                Open to Internships & Entry-Level Roles
               </span>
             </div>
 
@@ -73,37 +73,6 @@ export function HeroSection() {
                 )}
               >
                 View Projects ↓
-              </a>
-
-              {/* Resume Download Button */}
-              <a
-                href="/resume/Viresh_Hunasagi_Resume.pdf"
-                download="Viresh_Hunasagi_Resume.pdf"
-                className={cn(
-                  buttonVariants({
-                    variant: "outline",
-                    size: "lg",
-                  }),
-                  "w-full sm:w-auto flex items-center justify-center gap-2 font-bold border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10 transition-all hover:scale-105"
-                )}
-                aria-label="Download Resume PDF"
-              >
-                <svg
-                  className="w-4 h-4 shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m-5-5l5 5 5-5"
-                  />
-                </svg>
-
-                Download Resume
               </a>
 
               {/* Contact Button */}
@@ -315,7 +284,7 @@ export function HeroSection() {
 
               {/* Audio and Vision Node */}
               <div className="absolute top-0 z-20 px-3 py-1.5 rounded-xl bg-[var(--surface-secondary)] border border-[var(--border)] text-[11px] font-mono text-[var(--text-muted)] animate-float-node-1 icon-box-interactive">
-                AUDIO • VISION
+                SOFTWARE • AI • DATA
               </div>
 
             </div>

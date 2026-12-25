@@ -14,7 +14,7 @@ export function ContactSection() {
         <SectionHeading
           eyebrow="05 / CONTACT"
           title="Get In Touch"
-          description="Have an idea, project, or opportunity? Let's connect and build something meaningful."
+          description="Open to internships, entry-level opportunities and technical collaborations."
         />
 
         {/* Large Statement Showcase Card */}
@@ -28,7 +28,10 @@ export function ContactSection() {
           </h2>
 
           <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-lg mx-auto mb-10 font-medium">
-            Have an idea, project, or opportunity? Let&apos;s connect.
+            I'm interested in opportunities across software development,
+            artificial intelligence, machine learning and data science.
+            Feel free to reach out regarding internships, job opportunities
+            or technical collaborations.
           </p>
 
           {/* 3 Prominent Large Action Cards */}

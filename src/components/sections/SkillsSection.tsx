@@ -16,11 +16,34 @@ interface SkillCategoryMeta {
 }
 
 const skillCategoriesMeta: SkillCategoryMeta[] = [
+{
+  category: "Programming",
+  title: "Programming",
+  tagline: "Programming, database querying and problem-solving.",
+  iconBg: "bg-cyan-500/15 border-cyan-500/30",
+  iconColor: "text-cyan-500 dark:text-cyan-400",
+  icon: (
+    <svg
+      className="w-7 h-7"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path d="m8 6-6 6 6 6" />
+      <path d="m16 6 6 6-6 6" />
+      <path d="m14 4-4 16" />
+    </svg>
+  ),
+},
   {
     category: "Machine Learning & Deep Learning",
     title: "Machine Learning & Deep Learning",
     tagline:
-      "Regression, classification, deep learning architectures, transfer learning and feature engineering.",
+      "Predictive modelling, neural networks and model optimization.",
     iconBg: "bg-indigo-500/15 border-indigo-500/30",
     iconColor: "text-indigo-400",
     icon: (
@@ -35,30 +58,12 @@ const skillCategoriesMeta: SkillCategoryMeta[] = [
     ),
   },
 
-  {
-    category: "Programming",
-    title: "Programming",
-    tagline:
-      "Programming, database querying and application development.",
-    iconBg: "bg-cyan-500/15 border-cyan-500/30",
-    iconColor: "text-cyan-400",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="2"
-          d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
-        />
-      </svg>
-    ),
-  },
 
   {
     category: "Data & Visualization",
     title: "Data Analysis & Visualization",
     tagline:
-      "Data preprocessing, statistical analysis and interactive visualization.",
+      "Data processing, analytical workflows and interactive visualization.",
     iconBg: "bg-emerald-500/15 border-emerald-500/30",
     iconColor: "text-emerald-400",
     icon: (
@@ -77,7 +82,7 @@ const skillCategoriesMeta: SkillCategoryMeta[] = [
     category: "Computer Vision & Audio",
     title: "Computer Vision & Audio Processing",
     tagline:
-      "Image segmentation, HSV and GLCM feature extraction, and spatial audio processing using STFT.",
+      "Image analysis, feature extraction and audio signal processing",
     iconBg: "bg-purple-500/15 border-purple-500/30",
     iconColor: "text-purple-400",
     icon: (
@@ -102,7 +107,7 @@ const skillCategoriesMeta: SkillCategoryMeta[] = [
     category: "Web & Backend",
     title: "Application Development",
     tagline:
-      "Interactive machine learning applications, desktop interfaces and responsive web development.",
+      "Interactive web and desktop application development.",
     iconBg: "bg-blue-500/15 border-blue-500/30",
     iconColor: "text-blue-400",
     icon: (
@@ -121,7 +126,7 @@ const skillCategoriesMeta: SkillCategoryMeta[] = [
     category: "Tools & Databases",
     title: "Development Tools",
     tagline:
-      "Version control, collaborative development and machine learning environments.",
+      "Version control and software development environments.",
     iconBg: "bg-rose-500/15 border-rose-500/30",
     iconColor: "text-rose-400",
     icon: (
@@ -140,7 +145,7 @@ const skillCategoriesMeta: SkillCategoryMeta[] = [
     category: "Computer Science Fundamentals",
     title: "Computer Science Fundamentals",
     tagline:
-      "Data structures, algorithms, OOP, database management, operating systems and computer networks.",
+      "Algorithms, object-oriented programming, databases and core computing concepts.",
     iconBg: "bg-amber-500/15 border-amber-500/30",
     iconColor: "text-amber-400",
     icon: (
@@ -186,9 +191,8 @@ export function SkillsSection() {
         <SectionHeading
           eyebrow="03 / TECHNICAL SKILLS"
           title="Technical Skills & Stack"
-          description="Technical skills applied across machine learning, deep learning, data analytics and application development projects."
+          description="Technologies and engineering fundamentals applied across software development, artificial intelligence, machine learning and data science."
         />
-
         {/* Technical Stack Diagram */}
         <div
           className="mb-14 p-6 sm:p-8 rounded-3xl bg-[var(--surface-primary)] border border-[var(--border)] card-engineering relative overflow-hidden text-center select-none"
@@ -241,7 +245,7 @@ export function SkillsSection() {
         </div>
 
         {/* Skills Categories */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
 
           {skillCategoriesMeta.map((meta) => {
             const categorySkills =
@@ -264,7 +268,7 @@ export function SkillsSection() {
                   setActiveCategory(null)
                 }
                 className={cn(
-                  "p-6 sm:p-7 rounded-3xl bg-[var(--surface-primary)] border border-[var(--border)] card-engineering flex flex-col justify-between transition-all",
+                  "p-6 sm:p-7 rounded-3xl bg-[var(--surface-primary)] border border-[var(--border)] card-engineering flex flex-col justify-start transition-all",
                   isHovered &&
                     "border-[var(--primary-accent)] shadow-xl shadow-indigo-500/10 -translate-y-1"
                 )}
@@ -286,9 +290,7 @@ export function SkillsSection() {
                         {meta.title}
                       </h3>
 
-                      <span className="text-[11px] font-mono text-[var(--text-muted)]">
-                        {categorySkills.length} skills
-                      </span>
+              
                     </div>
 
                   </div>
